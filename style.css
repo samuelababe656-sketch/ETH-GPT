@@ -1,0 +1,290 @@
+
+/* =================================
+   ETH GPT - PROFESSIONAL DESIGN
+================================= */
+
+:root {
+    --bg: #080808;
+    --panel: #111111;
+    --gold: #d6ad45;
+    --gold-light: #f5d77b;
+    --text: #ffffff;
+    --muted: #999999;
+    --border: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    border-bottom: 1px solid var(--border);
+    background: #0d0d0d;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: black;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: var(--gold-light);
+}
+
+/* MAIN SECTION */
+
+.hero {
+    text-align: center;
+    padding: 75px 20px 40px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* CHAT CONTAINER */
+
+.chat-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.chat-box {
+    min-height: 350px;
+    max-height: 500px;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+/* CHAT MESSAGES */
+
+.message {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+.user-message {
+    background: #292313;
+    border: 1px solid #66501e;
+    margin-left: auto;
+}
+
+.ai-message {
+    background: #1b1b1b;
+    border: 1px solid var(--border);
+    margin-right: auto;
+}
+
+/* INPUT AREA */
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    background: var(--panel);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.feature-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* REGISTRATION FORM */
+
+.auth-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+}
+
+.auth-container h2 {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #080808;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.auth-container input:focus {
+    border-color: var(--gold);
+}
+
+.auth-container button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .chat-container {
+        padding: 12px;
+    }
+
+    .chat-box {
+        min-height: 300px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-container {
+        margin: 30px 15px;
+    }
+}
