@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETH GPT - AI Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090a0d;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px 6%;
+ border-bottom:1px solid #292929;
+}
+.logo{font-size:25px;font-weight:bold;color:#edbd54}
+button{
+ background:#edbd54;color:#111;border:0;
+ padding:12px 18px;border-radius:8px;
+ font-weight:bold;cursor:pointer;
+}
+nav{display:flex;gap:10px}
+nav button{padding:9px 12px}
+.hero{text-align:center;padding:65px 20px}
+.hero h1{font-size:42px}
+.gold{color:#edbd54}
+.hero p{color:#aaa;line-height:1.7}
+.section{max-width:850px;margin:30px auto;padding:20px}
+.panel{
+ background:#15171d;border:1px solid #343434;
+ border-radius:14px;padding:22px;margin:15px 0;
+}
+input,select,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ background:#090c12;color:white;
+ border:1px solid #444;border-radius:8px;
+}
+.plans,.tools{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+.card{
+ background:#17191f;padding:18px;
+ border:1px solid #444;border-radius:12px;
+ text-align:center;
+}
+.card h2{color:#edbd54}
+.chat{height:300px;overflow:auto;padding:10px}
+.message{padding:12px;margin:8px 0;border-radius:9px;background:#242832}
+.user{background:#49391d}
+.hidden{display:none}
+.try{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+@media(max-width:600px){
+ .plans,.tools{grid-template-columns:1fr}
+ .hero h1{font-size:32px}
+ header{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ ETH GPT</div>
+ <nav>
+  <button onclick="show('register')">Register</button>
+  <button class="try" onclick="show('chat')">TRY FOR FREE</button>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Your Intelligence.<br>
+ <span class="gold">Unlimited Possibilities.</span></h1>
+ <p>Welcome to ETH GPT. Your personal AI assistant.<br>
+ Ask questions, create images, videos and music.</p>
+ <button onclick="show('register')">GET STARTED</button>
+</section>
+
+<section class="section" id="register">
+ <div class="panel">
+  <h2>Create Your Account</h2>
+  <input id="email" type="email" placeholder="Your email address">
+  <input id="password" type="password" placeholder="Create ETH GPT password">
+  <button onclick="register()">REGISTER</button>
+  <p id="registerStatus"></p>
+  <div id="verifyArea" class="hidden">
+   <input id="code" maxlength="6" placeholder="6-digit verification code">
+   <button onclick="verify()">VERIFY EMAIL</button>
+  </div>
+ </div>
+</section>
+
+<section class="section hidden" id="premium">
+ <h2 class="gold">Choose Your Premium Package</h2>
+ <div class="plans">
+  <div class="card">
+   <h3>Weekly</h3><h2>70 ETB</h2>
+   <p>7 days</p><button onclick="subscribe('weekly')">SELECT</button>
+  </div>
+  <div class="card">
+   <h3>Monthly</h3><h2>100 ETB</h2>
+   <p>30 days</p><button onclick="subscribe('monthly')">SELECT</button>
+  </div>
+  <div class="card">
+   <h3>Yearly</h3><h2>500 ETB</h2>
+   <p>365 days</p><button onclick="subscribe('yearly')">SELECT</button>
+  </div>
+ </div>
+ <p>Payment method: Telebirr only.</p>
+ <p id="paymentStatus"></p>
+</section>
+
+<section class="section hidden" id="chat">
+ <div class="panel">
+  <h2>✦ ETH GPT Assistant</h2>
+  <p id="remaining">20 free conversations available today.</p>
+  <div class="chat" id="messages"></div>
+  <textarea id="question" placeholder="Ask ETH GPT anything..."></textarea>
+  <button onclick="askAI()">SEND ↑</button>
+  <p id="chatStatus"></p>
+ </div>
+</section>
+
+<section class="section hidden" id="media">
+ <h2 class="gold">AI Creation Studio</h2>
+ <div class="tools">
+  <div class="card"><h3>🎨 AI Image</h3><button onclick="mediaTool('image')">CREATE</button></div>
+  <div class="card"><h3>🎬 AI Video</h3><button onclick="mediaTool('video')">CREATE</button></div>
+  <div class="card"><h3>🎵 AI Music</h3><button onclick="mediaTool('music')">CREATE</button></div>
+ </div>
+</section>
+
+<script>
+let verified=false;
+let remaining=20;
+let pendingMedia='';
+
+function show(id){
+ document.querySelectorAll('.section').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+async function register(){
+ const email=document.getElementById('email').value;
+ const password=document.getElementById('password').value;
+ if(!email || password.length<8){
+  alert('Enter a valid email and password of at least 8 characters.');
+  return;
+ }
+ try{
+  const r=await fetch('/register',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({email,password})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'Registration failed');
+  document.getElementById('registerStatus').innerText=d.message;
+  document.getElementById('verifyArea').classList.remove('hidden');
+ }catch(e){
+  document.getElementById('registerStatus').innerText=e.message+' (Connect the backend.)';
+ }
+}
+
+async function verify(){
+ const code=document.getElementById('code').value;
+ try{
+  const r=await fetch('/verify',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({code})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'Verification failed');
+  verified=true;
+  show('premium');
+ }catch(e){alert(e.message);}
+}
+
+function subscribe(plan){
+ if(!verified){alert('Please register and verify your email first.');return;}
+ document.getElementById('paymentStatus').innerText=
+ 'Selected '+plan+' package. Telebirr payment verification is required.';
+}
+
+function openChat(){
+ if(!verified){alert('Please register first.');show('register');return;}
+ alert('You have only 20 daily conversation trials.');
+ show('chat');
+}
+
+async function askAI(){
+ if(!verified){alert('Please register first.');return;}
+ if(remaining<=0){
+  alert('Your 20 daily conversations are finished. Please upgrade to Premium.');
+  show('premium');return;
+ }
+ const input=document.getElementById('question');
+ const question=input.value.trim();
+ if(!question)return;
+ const box=document.getElementById('messages');
+ box.innerHTML+='<div class="message user">'+escapeHTML(question)+'</div>';
+ input.value='';
+ remaining--;
+ document.getElementById('remaining').innerText=
+ remaining+' free conversations remaining today.';
+ document.getElementById('chatStatus').innerText='Connecting to AI...';
+ try{
+  const r=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message:question})
+  });
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||'AI unavailable');
+  box.innerHTML+='<div class="message">'+escapeHTML(d.answer)+'</div>';
+  document.getElementById('chatStatus').innerText='';
+ }catch(e){
+  remaining++;
+  document.getElementById('remaining').innerText=
+   remaining+' free conversations remaining today.';
+  document.getElementById('chatStatus').innerText=e.message;
+ }
+ box.scrollTop=box.scrollHeight;
+}
+
+function mediaTool(kind){
+ if(!verified){alert('Register first.');show('register');return;}
+ pendingMedia=kind;
+ alert('Premium subscription is required for '+kind+' generation.');
+ show('premium');
+}
+
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+document.querySelector('.try').onclick=openChat;
+</script>
+</body>
+</html>
